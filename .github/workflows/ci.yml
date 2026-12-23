@@ -5,12 +5,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y verilator
+          sudo apt-get install -y verilator zlib1g-dev
           pip install -r requirements.txt
       - name: Run regression
         run: make -C tb
       - name: Check results
-        run: "! grep -q 'failure' tb/results.xml"
+        run: "! grep -q '<failure' tb/results.xml"

@@ -1,5 +1,7 @@
 # AXI4-Lite UART Peripheral: RTL + Constrained-Random Verification
 
+![regression](https://github.com/WadiHasan/axil-uart/actions/workflows/ci.yml/badge.svg)
+
 A memory-mapped UART peripheral written in SystemVerilog, sitting behind a
 reusable AXI4-Lite slave interface, verified with a Python (cocotb)
 constrained-random testbench, SystemVerilog Assertions and functional coverage.
@@ -85,7 +87,7 @@ Reboot, open the Ubuntu app, then:
 
 ```bash
 sudo apt update
-sudo apt install -y verilator gtkwave make git python3-venv
+sudo apt install -y build-essential verilator zlib1g-dev gtkwave make git python3-venv
 python3 -m venv ~/hw-venv && source ~/hw-venv/bin/activate
 pip install -r requirements.txt
 
